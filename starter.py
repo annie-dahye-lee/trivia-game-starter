@@ -17,16 +17,30 @@ TRIVIA_API_URL = "https://the-trivia-api.com/v2/questions"
 # These are category slugs (easy to read for humans) used by The Trivia API
 # --------------------------------------------------
 CATEGORY_OPTIONS = {
-    "Arts & Literature": "arts_and_literature",
-    "Film & TV": "film_and_tv",
-    "Food & Drink": "food_and_drink",
-    "General Knowledge": "general_knowledge",
-    "Geography": "geography",
-    "History": "history",
-    "Music": "music",
-    "Science": "science",
-    "Society & Culture": "society_and_culture",
-    "Sport & Leisure": "sport_and_leisure",
+    "General Knowledge": 9,
+    "Books": 10,
+    "Film": 11,
+    "Music": 12,
+    "Musicals & Theatres": 13,
+    "Television": 14,
+    "Video Games": 15,
+    "Board Games": 16,
+    "Science & Nature": 17,
+    "Computers": 18,
+    "Mathematics": 19,
+    "Mythology": 20,
+    "Sports": 21,
+    "Geography": 22,
+    "History": 23,
+    "Politics": 24,
+    "Art": 25,
+    "Celebrities": 26,
+    "Animals": 27,
+    "Vehicles": 28,
+    "Comics": 29,
+    "Gadgets": 30,
+    "Anime & Manga": 31,
+    "Cartoons & Animation": 32,
 }
 
 DIFFICULTY_OPTIONS = ["easy", "medium", "hard"]
@@ -67,8 +81,8 @@ if "selected_option" not in st.session_state:
 if "selected_category_name" not in st.session_state:
     st.session_state.selected_category_name = list(CATEGORY_OPTIONS.keys())[0]
 
-if "selected_category_slug" not in st.session_state:
-    st.session_state.selected_category_slug = CATEGORY_OPTIONS[
+if "selected_category_id" not in st.session_state:
+    st.session_state.selected_category_id = CATEGORY_OPTIONS[
         st.session_state.selected_category_name
     ]
 
